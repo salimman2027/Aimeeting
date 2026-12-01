@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NQ Meet — اجتماعات العملاء</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: هادئ ومهني — منتج سعودي جاهز للعميل
+IDEA: غرفة اجتماع تتعلم: كل اجتماع يتحول لملخص ومعرفة جديدة
+PICTURE: غرفة الاجتماع نفسها (كاميرا + شاشة شرح البرنامج + النص الحي)
+COLOUR and TYPE: تيل NQ #0F7C7A على أبيض، Cairo
+LAYOUT: شريط تبويبات، ثم الأداة مباشرة
+*/
+:root{color-scheme:light;--t:#0F7C7A;--td:#0A5654;--tl:#E7F3F2;--bd:#D5E2E1;--ink:#1C2B2A;--mut:#5f7473;--bg:#f6f9f9;--card:#fff;--warn:#c2410c;--ok:#15803d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Cairo,Tahoma,sans-serif;overflow-x:clip}
+header{background:var(--td);color:#fff;padding:12px max(4vw,14px);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{width:42px;height:42px;border-radius:10px;background:#fff;color:var(--td);display:grid;place-items:center;font-weight:800}
+header h1{font-size:19px;margin:0}header small{opacity:.8;display:block;font-size:12px}
+nav{display:flex;gap:4px;background:#fff;border-bottom:1px solid var(--bd);padding:0 max(4vw,14px);overflow-x:auto}
+nav button{flex:none;border:0;background:none;font:600 15px Cairo,sans-serif;color:var(--mut);padding:12px 14px;border-bottom:3px solid transparent;cursor:pointer;min-height:46px}
+nav button.on{color:var(--t);border-color:var(--t)}
+main{max-width:1240px;margin:auto;padding:18px max(3vw,12px) 40px}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:14px}
+h2{font-size:20px;margin:0 0 10px}h3{font-size:16px;margin:0 0 8px;color:var(--td)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
+label{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
+input,select,textarea{width:100%;font:16px Cairo,sans-serif;padding:9px 11px;border:1px solid var(--bd);border-radius:8px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--t);outline-offset:1px}
+.f{margin-bottom:10px}
+.btn{font:700 14px Cairo,sans-serif;border:0;border-radius:8px;padding:10px 16px;min-height:44px;cursor:pointer;background:var(--t);color:#fff}
+.btn.o{background:#fff;color:var(--t);border:1px solid var(--t)}.btn.r{background:#b91c1c}.btn.s{padding:6px 10px;min-height:34px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.slots{display:flex;flex-wrap:wrap;gap:6px}.slots button{border:1px solid var(--bd);background:#fff;border-radius:8px;padding:8px 12px;font:600 14px Cairo;cursor:pointer;min-height:40px}
+.slots button.on{background:var(--t);color:#fff;border-color:var(--t)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:var(--t);color:#fff;font-weight:700;padding:9px;text-align:right}
+td{padding:9px;border-bottom:1px solid var(--bd);vertical-align:top}
+.tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:20px;background:var(--tl);color:var(--td);font-weight:700;white-space:nowrap}
+.tag.w{background:#fff1e6;color:var(--warn)}.tag.g{background:#e8f6ec;color:var(--ok)}
+/* room */
+.room{display:grid;gap:14px;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+@media(max-width:900px){.room{grid-template-columns:1fr}}
+.stage{background:#0d2322;border-radius:12px;overflow:hidden;position:relative;aspect-ratio:16/10}
+.screen{position:absolute;inset:0;padding:14px;display:flex;flex-direction:column}
+.mock{flex:1;background:#fff;border-radius:8px;display:grid;grid-template-columns:110px 1fr;overflow:hidden}
+.mock aside{background:var(--td);color:#cfe7e5;font-size:11px;padding:8px}
+.mock aside div{padding:5px 6px;border-radius:5px;margin-bottom:2px}.mock aside div.on{background:var(--t);color:#fff}
+.mock section{padding:10px;font-size:12px;overflow:hidden}
+.mock .mt{font-weight:800;color:var(--td);font-size:14px;margin-bottom:8px}
+.mf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.mf div{border:1px solid var(--bd);border-radius:5px;padding:5px 7px;transition:.3s}
+.mf div b{display:block;font-size:10px;color:var(--mut);font-weight:600}
+.mf div.hl{border-color:#f59e0b;box-shadow:0 0 0 3px #fde68a;background:#fffbeb}
+.cap{color:#e8f3f2;font-size:14px;padding:8px 2px 0;min-height:52px}
+.cam{position:absolute;left:12px;bottom:12px;width:28%;aspect-ratio:4/3;border-radius:8px;background:#163b39;border:2px solid #2a5f5c;object-fit:cover;overflow:hidden;display:grid;place-items:center;color:#9cc;font-size:12px}
+.cam video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.rec{position:absolute;top:12px;left:12px;background:#b91c1c;color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px;display:none}
+.rec.on{display:block;animation:p 1.2s infinite}@keyframes p{50%{opacity:.5}}
+@media(prefers-reduced-motion:reduce){.rec.on{animation:none}}
+.idle{position:absolute;inset:0;display:grid;place-items:center;color:#cfe7e5;text-align:center;padding:20px}
+.chat{height:380px;overflow-y:auto;border:1px solid var(--bd);border-radius:8px;padding:8px;background:#fbfdfd}
+.msg{margin:6px 0;padding:7px 10px;border-radius:10px;max-width:92%;font-size:14px}
+.msg b{font-size:11px;display:block;color:var(--mut)}
+.msg.c{background:#fff;border:1px solid var(--bd)}.msg.a{background:var(--tl);margin-inline-start:auto}.msg.s{background:#fff7e6;border:1px dashed #f0c27a}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
+.kpi div{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:12px}.kpi b{font-size:26px;color:var(--t);display:block;line-height:1.2}
+.kpi span{font-size:13px;color:var(--mut)}
+.modal{position:fixed;inset:0;background:#0008;display:none;place-items:center;padding:14px;z-index:9}
+.modal.on{display:grid}.modal .card{max-width:820px;width:100%;max-height:90vh;overflow-y:auto}
+.note{font-size:12px;color:var(--mut)}
+.empty{color:var(--mut);text-align:center;padding:20px}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--bd)}.stack td{border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:right;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-size:12px}.mock{grid-template-columns:70px 1fr}.cam{width:34%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">NQ</div>
+  <div><h1>NQ Meet — اجتماعات العملاء</h1><small>الجودة الوطنية لتقنية المعلومات · اجتماع، تسجيل، شرح ذكي للبرنامج، ونظام يتعلم من كل اجتماع</small></div>
+</header>
+<nav id="nav">
+  <button data-v="book" class="on">حجز اجتماع</button>
+  <button data-v="room">غرفة الاجتماع</button>
+  <button data-v="arch">أرشيف الاجتماعات</button>
+  <button data-v="kb">ما تعلّمه النظام</button>
+</nav>
+<main>
+
+<!-- BOOK -->
+<section class="view on" id="v-book">
+  <div class="kpi" id="kpis"></div>
+  <div class="grid">
+    <div class="card">
+      <h2>احجز اجتماعك مع فريق NQ ERP</h2>
+      <div class="f"><label>اسم العميل</label><input id="bName" placeholder="مثال: أ. خالد العتيبي"></div>
+      <div class="f"><label>الشركة</label><input id="bCo" placeholder="اسم الشركة"></div>
+      <div class="f"><label>الجوال / واتساب</label><input id="bPh" inputmode="tel" placeholder="05xxxxxxxx"></div>
+      <div class="f"><label>موضوع الاجتماع</label><select id="bMod"></select></div>
+      <div class="f"><label>نوع الاجتماع</label><select id="bType"><option value="ai">شرح ذكي للبرنامج (المساعد يشرح فوراً)</option><option value="team">اجتماع مع فريق التنفيذ</option><option value="demo">عرض توضيحي قبل التعاقد</option></select></div>
+      <div class="f"><label>التاريخ</label><input type="date" id="bDate"></div>
+      <div class="f"><label>الوقت المتاح</label><div class="slots" id="slots"></div></div>
+      <button class="btn" id="bSave">تأكيد الحجز</button>
+      <p id="bMsg" class="note"></p>
+    </div>
+    <div class="card">
+      <h2>الاجتماعات القادمة</h2>
+      <div id="upList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ROOM -->
+<section class="view" id="v-room">
+  <div class="card row" style="justify-content:space-between">
+    <div class="row">
+      <select id="rMeet" style="width:auto;min-width:220px"></select>
+      <select id="rMod" style="width:auto"></select>
+    </div>
+    <div class="row">
+      <button class="btn o" id="camBtn">تشغيل الكاميرا والمايك</button>
+      <button class="btn r" id="recBtn" disabled>بدء التسجيل</button>
+      <button class="btn" id="aiBtn">المساعد يشرح البرنامج</button>
+      <button class="btn o" id="endBtn">إنهاء وحفظ الاجتماع</button>
+    </div>
+  </div>
+  <div class="room">
+    <div>
+      <div class="stage">
+        <div class="idle" id="idle"><div><b style="font-size:18px">جاهز لبدء الاجتماع</b><br>اختر الاجتماع والموديول، ثم اضغط «المساعد يشرح البرنامج» ليبدأ الشرح خطوة بخطوة بالصوت.</div></div>
+        <div class="screen" id="screen" hidden>
+          <div class="mock"><aside id="mSide"></aside><section><div class="mt" id="mTitle"></div><div class="mf" id="mFields"></div></section></div>
+          <div class="cap" id="cap"></div>
+        </div>
+        <div class="cam" id="cam">الكاميرا متوقفة</div>
+        <div class="rec" id="recTag">● تسجيل</div>
+      </div>
+      <div class="row" style="margin-top:8px;justify-content:space-between">
+        <div class="row"><button class="btn o s" id="prevS">السابق</button><button class="btn o s" id="pauseS">إيقاف مؤقت</button><button class="btn o s" id="nextS">التالي</button></div>
+        <span class="note" id="stepInfo"></span>
+      </div>
+    </div>
+    <div class="card" style="margin:0">
+      <div class="row" style="justify-content:space-between"><h3>محضر الاجتماع المباشر</h3><button class="btn o s" id="sttBtn">تفريغ صوتي مباشر</button></div>
+      <div class="chat" id="chat"></div>
+      <div class="row" style="margin-top:8px">
+        <select id="who" style="width:auto"><option>العميل</option><option>فريق NQ</option></select>
+        <input id="ask" placeholder="اكتب سؤال العميل أو ملاحظة…" style="flex:1">
+        <button class="btn" id="askBtn">إرسال</button>
+      </div>
+      <p class="note">أسئلة العميل يجيب عنها المساعد من قاعدة المعرفة، وما لا يعرفه يُحفظ ليتعلمه.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ARCHIVE -->
+<section class="view" id="v-arch">
+  <div class="card">
+    <div class="row" style="justify-content:space-between"><h2>أرشيف الاجتماعات المسجلة</h2><input id="aSearch" placeholder="بحث بالعميل أو الموضوع أو أي كلمة في المحضر" style="max-width:360px"></div>
+    <table class="stack"><thead><tr><th>التاريخ</th><th>العميل</th><th>الموضوع</th><th>المدة</th><th>تعلّم</th><th>مهام</th><th></th></tr></thead><tbody id="aBody"></tbody></table>
+  </div>
+</section>
+
+<!-- KB -->
+<section class="view" id="v-kb">
+  <div class="kpi" id="kbK"></div>
+  <div class="card">
+    <h2>أسئلة لم يعرف المساعد إجابتها — علّمه</h2>
+    <div id="pend"></div>
+  </div>
+  <div class="card">
+    <div class="row" style="justify-content:space-between"><h2>قاعدة المعرفة</h2><button class="btn o s" id="kbAdd">إضافة سؤال وجواب</button></div>
+    <table class="stack"><thead><tr><th>السؤال</th><th>الإجابة</th><th>المصدر</th><th>مرات الاستخدام</th><th>الحالة</th><th></th></tr></thead><tbody id="kbBody"></tbody></table>
+  </div>
+</section>
+</main>
+
+<div class="modal" id="modal"><div class="card" id="mBody"></div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=new Date().toISOString().slice(0,10);
+const MODS={
+ acc:{n:'الحسابات العامة',side:['لوحة التحكم','دليل الحسابات','القيود اليومية','سندات القبض','سندات الصرف','التقارير المالية'],steps:[
+  {s:1,t:'دليل الحسابات',f:[['رقم الحساب','1101'],['اسم الحساب','الصندوق الرئيسي'],['طبيعة الحساب','مدين'],['قابل للترحيل','نعم']],h:0,say:'نبدأ بدليل الحسابات. هنا تعرّف شجرة حساباتك، ولكل حساب رقم وطبيعة، ويمكنك تحديد هل الحساب قابل للترحيل أم لا.'},
+  {s:2,t:'قيد يومية جديد',f:[['التاريخ','اليوم'],['الحساب المدين','مصروفات إدارية'],['الحساب الدائن','البنك الأهلي'],['مركز التكلفة','الإدارة']],h:3,say:'لتسجيل قيد يومية، تفتح شاشة القيود، تختار الحساب المدين والدائن، وتحدد مركز التكلفة والمشروع، ثم تحفظ ويتم الترحيل.'},
+  {s:3,t:'سند قبض',f:[['العميل','شركة المثال'],['المبلغ','11,500.00'],['طريقة الدفع','تحويل بنكي'],['الفاتورة المرتبطة','INV-1042']],h:3,say:'سند القبض يربط التحصيل بالفاتورة مباشرة، فيتحدث رصيد العميل وأعمار الديون تلقائياً.'},
+  {s:5,t:'ميزان المراجعة والقوائم',f:[['الفترة','الربع الحالي'],['المستوى','الثالث'],['العملة','ريال سعودي'],['التصدير','PDF / Excel']],h:0,say:'وأخيراً التقارير المالية: ميزان المراجعة وقائمة الدخل والمركز المالي، تختار الفترة وتصدّرها PDF أو Excel.'}]},
+ inv:{n:'المخزون والمستودعات',side:['الأصناف','المستودعات','سند استلام','سند صرف','التحويلات','الجرد'],steps:[
+  {s:0,t:'بطاقة الصنف',f:[['كود الصنف','IT-2201'],['اسم الصنف','حديد تسليح 12مم'],['الوحدة','طن'],['حد الطلب','25']],h:3,say:'في بطاقة الصنف تعرّف الكود والوحدة وحد إعادة الطلب، وينبهك النظام عند وصول الرصيد لهذا الحد.'},
+  {s:2,t:'سند استلام بضاعة',f:[['أمر الشراء','PO-330'],['المورد','مؤسسة التوريد'],['المستودع','الرئيسي'],['التكلفة المضافة','شحن وجمارك']],h:0,say:'سند الاستلام يُبنى على أمر الشراء، ويمكن توزيع مصاريف الشحن والجمارك على تكلفة الأصناف.'},
+  {s:3,t:'سند صرف مخزني',f:[['أمر البيع','SO-781'],['المستودع','الرئيسي'],['الكمية','12'],['التوجيه المحاسبي','تكلفة المبيعات']],h:3,say:'سند الصرف يرتبط بأمر البيع، والتوجيه المحاسبي يحدد الحساب الذي يتأثر بالتكلفة تلقائياً.'},
+  {s:5,t:'الجرد',f:[['تاريخ الجرد','اليوم'],['المستودع','الرئيسي'],['الفروقات','3 أصناف'],['التسوية','قيد آلي']],h:2,say:'عند الجرد تُدخل الكميات الفعلية، والنظام يحسب الفروقات وينشئ قيد التسوية آلياً.'}]},
+ sal:{n:'المبيعات والفوترة الإلكترونية',side:['العملاء','عروض الأسعار','أوامر البيع','فواتير المبيعات','المرتجعات','زاتكا'],steps:[
+  {s:1,t:'عرض سعر',f:[['العميل','شركة المثال'],['الصلاحية','15 يوم'],['الخصم','5%'],['الإجمالي شامل الضريبة','23,000.00']],h:2,say:'تبدأ دورة المبيعات بعرض السعر، وعند موافقة العميل يتحول بضغطة واحدة إلى أمر بيع.'},
+  {s:3,t:'فاتورة ضريبية',f:[['رقم الفاتورة','INV-1043'],['الرقم الضريبي للعميل','3000xxxxxx00003'],['ضريبة القيمة المضافة','15%'],['حالة زاتكا','تم الاعتماد']],h:3,say:'الفاتورة متوافقة مع المرحلة الثانية من زاتكا، وتُرسل وتُعتمد إلكترونياً مع رمز الاستجابة السريعة.'},
+  {s:4,t:'مرتجع مبيعات',f:[['الفاتورة الأصلية','INV-1043'],['الكمية المرتجعة','2'],['السبب','تلف'],['إشعار دائن','تلقائي']],h:3,say:'المرتجع يُنشئ إشعاراً دائناً مرتبطاً بالفاتورة الأصلية ويعيد الكمية للمخزون.'}]},
+ hr:{n:'الموارد البشرية والرواتب',side:['الموظفون','العقود','الحضور','الإجازات','مسير الرواتب','التكامل الحكومي'],steps:[
+  {s:0,t:'ملف الموظف',f:[['الاسم','محمد أحمد'],['الإدارة','المبيعات'],['الراتب الأساسي','8,000.00'],['رقم الإقامة / الهوية','مسجل']],h:2,say:'ملف الموظف يجمع العقد والراتب والبدلات والمستندات وتواريخ انتهائها مع تنبيهات.'},
+  {s:2,t:'الحضور والانصراف',f:[['ملف البصمة','رفع Excel'],['التأخير','45 دقيقة'],['الجزاء','حسب اللائحة'],['الحد الأقصى للخصم','5 أيام']],h:2,say:'ترفع ملف البصمة، فيحسب النظام التأخير والغياب ويطبق لائحة الجزاءات وفق نظام العمل.'},
+  {s:4,t:'مسير الرواتب',f:[['الشهر','الحالي'],['عدد الموظفين','48'],['التأمينات','محسوبة'],['ملف مدد','جاهز للرفع']],h:3,say:'مسير الرواتب يحسب البدلات والخصومات والتأمينات، ويجهز ملف مدد للرفع ويرحّل القيد المحاسبي.'}]}
+};
+const SEED_KB=[
+ {q:'كيف أعمل قيد يومية',a:'من الحسابات العامة ← القيود اليومية ← جديد، اختر الحساب المدين والدائن ومركز التكلفة ثم احفظ ورحّل.',src:'أساسي',hits:0,ok:1},
+ {q:'هل الفاتورة متوافقة مع زاتكا',a:'نعم، الفواتير متوافقة مع المرحلة الثانية (الربط والتكامل) وتُعتمد إلكترونياً مع QR.',src:'أساسي',hits:0,ok:1},
+ {q:'كيف أرفع ملف البصمة',a:'من الموارد البشرية ← الحضور ← رفع ملف البصمة (Excel)، ثم مراجعة التأخير وتطبيق الجزاءات.',src:'أساسي',hits:0,ok:1},
+ {q:'هل يوجد ربط مع مدد وقوى والتأمينات',a:'نعم، يوجد تكامل مع قوى ومدد والتأمينات الاجتماعية من شاشات التكامل الحكومي.',src:'أساسي',hits:0,ok:1},
+ {q:'كيف أعرف رصيد صنف في المستودع',a:'من المخزون ← تقرير أرصدة الأصناف، اختر الصنف والمستودع، أو من بطاقة الصنف مباشرة.',src:'أساسي',hits:0,ok:1},
+ {q:'هل يمكن العمل من الجوال',a:'نعم، النظام يعمل من المتصفح على الجوال، ويوجد تطبيق خاص بالمندوبين.',src:'أساسي',hits:0,ok:1}
+];
+let S={meets:[],kb:SEED_KB,pend:[]};
+try{const d=JSON.parse(localStorage.getItem('nqmeet')||'null');if(d)S=d}catch(e){}
+const save=()=>{try{localStorage.setItem('nqmeet',JSON.stringify(S))}catch(e){}};
+if(!S.meets.length){S.meets=[
+ {id:'M-1001',name:'أ. خالد العتيبي',co:'شركة المثال للتجارة',ph:'0550000000',mod:'sal',type:'demo',date:today,time:'11:00',status:'قادم'},
+ {id:'M-1000',name:'أ. سعود القحطاني',co:'مصنع الخرسانة',ph:'0560000000',mod:'acc',type:'team',date:today,time:'09:00',status:'منتهي',dur:'00:24:10',
+  tr:[{w:'فريق NQ',x:'أهلاً بك، اليوم نراجع إقفال الشهر.'},{w:'العميل',x:'كيف أعمل قيد تسوية للفروقات؟'},{w:'فريق NQ',x:'من نماذج قيود التسوية اختر النموذج وحدد الحسابات ثم رحّل.'},{w:'العميل',x:'مطلوب ترسلوا لنا دليل الإقفال قبل نهاية الأسبوع.'}],
+  sum:['مراجعة إقفال الشهر وقيود التسوية.'],tasks:['إرسال دليل الإقفال قبل نهاية الأسبوع'],learned:1}];save()}
+const modOpts=Object.entries(MODS).map(([k,m])=>`<option value="${k}">${m.n}</option>`).join('');
+$('#bMod').innerHTML=modOpts;$('#rMod').innerHTML=modOpts;$('#bDate').value=today;$('#bDate').min=today;
+// nav
+const show=v=>{document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));render()};
+$('#nav').onclick=e=>{if(e.target.dataset.v)show(e.target.dataset.v)};
+// booking
+const SL=['09:00','10:00','11:00','12:00','13:00','15:00','16:00','17:00','20:00'];let slot='';
+const drawSlots=()=>{const d=$('#bDate').value,taken=S.meets.filter(m=>m.date===d).map(m=>m.time);
+ $('#slots').innerHTML=SL.map(t=>`<button type="button" ${taken.includes(t)?'disabled style="opacity:.35;text-decoration:line-through"':''} class="${t===slot?'on':''}" data-t="${t}">${t}</button>`).join('')};
+$('#slots').onclick=e=>{if(e.target.dataset.t){slot=e.target.dataset.t;drawSlots()}};$('#bDate').onchange=()=>{slot='';drawSlots()};
+$('#bSave').onclick=()=>{const n=$('#bName').value.trim(),c=$('#bCo').value.trim();
+ if(!n||!c||!slot){$('#bMsg').textContent='أكمل الاسم والشركة واختر الوقت.';$('#bMsg').style.color='var(--warn)';return}
+ const id='M-'+(1000+S.meets.length+1);
+ S.meets.unshift({id,name:n,co:c,ph:$('#bPh').value,mod:$('#bMod').value,type:$('#bType').value,date:$('#bDate').value,time:slot,status:'قادم'});save();
+ $('#bMsg').style.color='var(--ok)';$('#bMsg').textContent=`تم الحجز برقم ${id} — يوم ${$('#bDate').value} الساعة ${slot}. رابط الدخول: افتح «غرفة الاجتماع» واختر ${id}.`;
+ slot='';['#bName','#bCo','#bPh'].forEach(s=>$(s).value='');render()};
+const TY={ai:'شرح ذكي',team:'فريق التنفيذ',demo:'عرض توضيحي'};
+// KB matching
+const norm=s=>String(s).replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[؟?.,،!]/g,' ').replace(/\s+/g,' ').trim();
+const STOP=new Set(['كيف','هل','في','من','على','الى','عن','ما','ماذا','انا','اعمل','يمكن','يوجد','او','و','مع','لو','ده','دي','ازاي']);
+const toks=s=>norm(s).split(' ').map(w=>w.replace(/^ال/,'')).filter(w=>w.length>1&&!STOP.has(w));
+const answer=q=>{const qt=toks(q);let best=null,bs=0;
+ S.kb.filter(k=>k.ok).forEach(k=>{const kt=toks(k.q+' '+k.a);const sc=qt.filter(w=>kt.some(x=>x.includes(w)||w.includes(x))).length/Math.max(qt.length,1);if(sc>bs){bs=sc;best=k}});
+ return bs>.6?best:null};
+// room
+let cur=null,stream=null,rec=null,chunks=[],recUrl=null,t0=0,step=0,playing=false,stt=null;
+const meetSel=()=>{const ms=S.meets.filter(m=>m.status!=='منتهي');$('#rMeet').innerHTML=`<option value="">اجتماع فوري (بدون حجز)</option>`+ms.map(m=>`<option value="${m.id}">${m.id} · ${esc(m.name)} · ${m.time}</option>`).join('')};
+$('#rMeet').onchange=()=>{const m=S.meets.find(x=>x.id===$('#rMeet').value);if(m)$('#rMod').value=m.mod};
+const addMsg=(w,x)=>{if(!cur)startMeet();cur.tr.push({w,x});const cls=w==='العميل'?'c':w==='المساعد'?'a':'s';
+ $('#chat').insertAdjacentHTML('beforeend',`<div class="msg ${cls}"><b>${esc(w)}</b>${esc(x)}</div>`);$('#chat').scrollTop=1e6};
+const startMeet=()=>{const m=S.meets.find(x=>x.id===$('#rMeet').value);
+ cur=m?Object.assign(m,{tr:[],status:'جاري'}):{id:'M-'+(1000+S.meets.length+1),name:'عميل (اجتماع فوري)',co:'—',mod:$('#rMod').value,type:'ai',date:today,time:new Date().toTimeString().slice(0,5),status:'جاري',tr:[]};
+ if(!m)S.meets.unshift(cur);t0=Date.now();$('#chat').innerHTML=''};
+$('#camBtn').onclick=async()=>{
+ if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;$('#cam').innerHTML='الكاميرا متوقفة';$('#camBtn').textContent='تشغيل الكاميرا والمايك';$('#recBtn').disabled=true;return}
+ try{if(!navigator.mediaDevices)throw 0;stream=await navigator.mediaDevices.getUserMedia({video:true,audio:true});const v=document.createElement('video');v.muted=true;v.autoplay=true;v.playsInline=true;v.srcObject=stream;$('#cam').innerHTML='';$('#cam').append(v);
+  $('#camBtn').textContent='إيقاف الكاميرا';$('#recBtn').disabled=false}
+ catch(e){$('#cam').textContent='لم يُسمح بالكاميرا';addMsg('النظام','تعذر تشغيل الكاميرا/المايك. افتح الصفحة من رابط https على موقعكم واسمح بالوصول.')}};
+$('#recBtn').onclick=()=>{if(!stream)return;if(!cur)startMeet();
+ if(rec&&rec.state==='recording'){rec.stop();return}
+ chunks=[];try{rec=new MediaRecorder(stream)}catch(e){addMsg('النظام','المتصفح لا يدعم التسجيل');return}
+ rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+ rec.onstop=()=>{recUrl=URL.createObjectURL(new Blob(chunks,{type:rec.mimeType||'video/webm'}));$('#recTag').classList.remove('on');$('#recBtn').textContent='بدء التسجيل';addMsg('النظام','تم حفظ التسجيل — سيُرفق بالاجتماع عند الإنهاء.')};
+ rec.start(1000);$('#recTag').classList.add('on');$('#recBtn').textContent='إيقاف التسجيل';addMsg('النظام','بدأ تسجيل الاجتماع.')};
+// AI presenter
+const SS=window.speechSynthesis||null;const hush=()=>{try{SS&&SS.cancel()}catch(e){}};
+const voice=()=>{const vs=SS?SS.getVoices():[];return vs.find(v=>/ar-SA/i.test(v.lang))||vs.find(v=>/^ar/i.test(v.lang))};
+const speak=(x,cb)=>{const later=()=>cb&&setTimeout(cb,Math.max(3000,x.length*70));if(!SS||!window.SpeechSynthesisUtterance){later();return}try{hush();const u=new SpeechSynthesisUtterance(x);u.lang='ar-SA';const v=voice();if(v)u.voice=v;u.rate=.95;let done=0;const fin=()=>{if(!done){done=1;cb&&cb()}};u.onend=fin;u.onerror=fin;SS.speak(u)}catch(e){later()}};
+const drawStep=()=>{const M=MODS[$('#rMod').value],st=M.steps[step];$('#idle').hidden=true;$('#screen').hidden=false;
+ $('#mSide').innerHTML=M.side.map((s,i)=>`<div class="${i===st.s?'on':''}">${s}</div>`).join('');$('#mTitle').textContent=st.t;
+ $('#mFields').innerHTML=st.f.map((f,i)=>`<div class="${i===st.h?'hl':''}"><b>${f[0]}</b>${f[1]}</div>`).join('');
+ $('#cap').textContent=st.say;$('#stepInfo').textContent=`${M.n} · خطوة ${step+1} من ${M.steps.length}`};
+const play=()=>{const M=MODS[$('#rMod').value];drawStep();addMsg('المساعد',M.steps[step].say);
+ speak(M.steps[step].say,()=>{if(!playing)return;if(step<M.steps.length-1){step++;setTimeout(play,700)}else{playing=false;$('#pauseS').textContent='متابعة';addMsg('المساعد','انتهى شرح '+M.n+'. هل لديك أي سؤال؟ اكتبه أو قله وسأجيبك.');speak('انتهى الشرح، هل لديك أي سؤال؟')}})};
+$('#aiBtn').onclick=()=>{if(!cur)startMeet();step=0;playing=true;$('#pauseS').textContent='إيقاف مؤقت';addMsg('المساعد','مرحباً، سأشرح لك '+MODS[$('#rMod').value].n+' خطوة بخطوة.');play()};
+$('#pauseS').onclick=()=>{if(playing){playing=false;hush();$('#pauseS').textContent='متابعة'}else if(!$('#screen').hidden){playing=true;$('#pauseS').textContent='إيقاف مؤقت';play()}};
+$('#nextS').onclick=()=>{const M=MODS[$('#rMod').value];if(step<M.steps.length-1){step++;playing=false;hush();$('#pauseS').textContent='متابعة';drawStep();speak(M.steps[step].say)}};
+$('#prevS').onclick=()=>{if(step>0){step--;playing=false;hush();$('#pauseS').textContent='متابعة';drawStep();speak(MODS[$('#rMod').value].steps[step].say)}};
+$('#rMod').onchange=()=>{step=0;if(!$('#screen').hidden)drawStep()};
+// questions
+const handleQ=(w,x)=>{addMsg(w,x);if(w!=='العميل')return;
+ const k=answer(x);if(k){k.hits++;addMsg('المساعد',k.a);speak(k.a)}
+ else if(/[؟?]|كيف|هل|ازاي|ليه|متى|فين/.test(x)){S.pend.push({q:x,m:cur.id,d:today});addMsg('المساعد','سؤال ممتاز، سجلته وسيرد عليك فريق NQ الآن، وسأتعلم الإجابة للمرات القادمة.')}save()};
+$('#askBtn').onclick=()=>{const x=$('#ask').value.trim();if(!x)return;handleQ($('#who').value,x);$('#ask').value=''};
+$('#ask').onkeydown=e=>{if(e.key==='Enter')$('#askBtn').click()};
+$('#sttBtn').onclick=()=>{const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!R){addMsg('النظام','التفريغ الصوتي يعمل على Chrome أو Edge.');return}
+ if(stt){stt.stop();stt=null;$('#sttBtn').textContent='تفريغ صوتي مباشر';return}
+ stt=new R();stt.lang='ar-SA';stt.continuous=true;stt.interimResults=false;
+ stt.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)handleQ($('#who').value,e.results[i][0].transcript.trim())};
+ stt.onend=()=>{if(stt)try{stt.start()}catch(e){}};stt.onerror=()=>{};
+ try{stt.start();$('#sttBtn').textContent='إيقاف التفريغ';addMsg('النظام','التفريغ الصوتي يعمل — حدد المتحدث من القائمة.')}catch(e){}};
+// end + learn
+const ACT=/مطلوب|لازم|هنعمل|سوف|سنقوم|نرسل|ترسلوا|موعد|قبل|بكره|غداً|متابعة|يتم/;
+$('#endBtn').onclick=()=>{if(!cur){addMsg('النظام','لا يوجد اجتماع جارٍ.');return}
+ if(rec&&rec.state==='recording')rec.stop();playing=false;hush();if(stt){stt.stop();stt=null}
+ setTimeout(()=>{const s=Math.round((Date.now()-t0)/1000),hh=x=>String(x).padStart(2,'0');
+  cur.dur=`${hh(s/3600|0)}:${hh(s/60%60|0)}:${hh(s%60)}`;cur.status='منتهي';
+  const real=cur.tr.filter(t=>t.w!=='النظام');
+  cur.tasks=real.filter(t=>ACT.test(t.x)&&t.w!=='المساعد').map(t=>t.x);
+  const qs=real.filter(t=>t.w==='العميل');
+  cur.sum=[`اجتماع ${TY[cur.type]||''} حول ${MODS[cur.mod]?.n||''} — ${real.length} مداخلة.`];
+  if(real.some(t=>t.w==='المساعد'))cur.sum.push('قدّم المساعد الذكي شرحاً للبرنامج خطوة بخطوة.');
+  if(qs.length)cur.sum.push(`طرح العميل ${qs.length} سؤال/ملاحظة: `+qs.slice(0,3).map(t=>t.x).join(' · '));
+  // learn Q&A pairs: client question followed by team answer
+  let n=0;real.forEach((t,i)=>{const nx=real.slice(i+1).find(r=>r.w!=='المساعد');if(t.w==='العميل'&&/[؟?]|كيف|هل|ازاي/.test(t.x)&&nx&&nx.w==='فريق NQ'&&!answer(t.x)){S.kb.push({q:t.x,a:nx.x,src:cur.id,hits:0,ok:0});S.pend=S.pend.filter(p=>p.q!==t.x);n++}});
+  cur.learned=n;cur.hasRec=!!recUrl;if(recUrl)REC[cur.id]=recUrl;recUrl=null;
+  const id=cur.id;cur=null;save();$('#chat').innerHTML='';$('#screen').hidden=true;$('#idle').hidden=false;$('#stepInfo').textContent='';
+  openMeet(id);meetSel()},400)};
+const REC={};
+// archive
+const openMeet=id=>{const m=S.meets.find(x=>x.id===id);if(!m)return;
+ $('#mBody').innerHTML=`<div class="row" style="justify-content:space-between"><h2>محضر ${esc(m.id)} — ${esc(m.name)}</h2><button class="btn o s" data-x>إغلاق</button></div>
+ <p class="note">${esc(m.co)} · ${esc(m.date)} ${esc(m.time)} · المدة ${esc(m.dur||'—')} · ${MODS[m.mod]?.n||''}</p>
+ ${REC[m.id]?`<video src="${REC[m.id]}" controls style="width:100%;border-radius:8px;background:#000"></video><p class="row"><a class="btn o s" href="${REC[m.id]}" download="${esc(m.id)}.webm">تنزيل التسجيل</a></p>`:`<p class="note">${m.hasRec?'التسجيل محفوظ في جلسة سابقة (في النسخة الإنتاجية يُحفظ على السيرفر).':'لا يوجد تسجيل فيديو لهذا الاجتماع.'}</p>`}
+ <h3>الملخص الذكي</h3><ul>${(m.sum||[]).map(x=>`<li>${esc(x)}</li>`).join('')||'<li>—</li>'}</ul>
+ <h3>المهام والالتزامات</h3><ul>${(m.tasks||[]).map(x=>`<li>${esc(x)}</li>`).join('')||'<li>لا توجد مهام مستخرجة</li>'}</ul>
+ <h3>ما تعلمه النظام</h3><p>${m.learned||0} سؤال وجواب جديد أُضيف لقاعدة المعرفة (بانتظار اعتمادك).</p>
+ <h3>المحضر الكامل</h3>${(m.tr||[]).map(t=>`<div class="msg ${t.w==='العميل'?'c':t.w==='المساعد'?'a':'s'}"><b>${esc(t.w)}</b>${esc(t.x)}</div>`).join('')||'<p class="note">—</p>'}
+ <p class="row" style="margin-top:10px"><button class="btn o s" data-copy="${esc(m.id)}">نسخ المحضر لإرساله للعميل</button></p>`;
+ $('#modal').classList.add('on')};
+$('#modal').onclick=e=>{if(e.target===$('#modal')||e.target.dataset.x!==undefined)$('#modal').classList.remove('on');
+ const c=e.target.dataset.copy;if(c){const m=S.meets.find(x=>x.id===c);const txt=`محضر اجتماع ${m.id}\nالعميل: ${m.name} - ${m.co}\nالتاريخ: ${m.date}\n\nالملخص:\n- ${(m.sum||[]).join('\n- ')}\n\nالمهام:\n- ${(m.tasks||[]).join('\n- ')||'لا يوجد'}`;
+  try{navigator.clipboard.writeText(txt).then(()=>e.target.textContent='تم النسخ ✓',()=>e.target.textContent='تعذر النسخ')}catch(er){e.target.textContent='تعذر النسخ'}}};
+$('#aSearch').oninput=()=>render();
+$('#aBody').onclick=e=>{if(e.target.dataset.o)openMeet(e.target.dataset.o)};
+// KB actions
+$('#pend').onclick=e=>{const i=e.target.dataset.p;if(i===undefined)return;const a=$('#pa'+i).value.trim();if(!a)return;
+ S.kb.push({q:S.pend[i].q,a,src:S.pend[i].m,hits:0,ok:1});S.pend.splice(i,1);save();render()};
+$('#kbBody').onclick=e=>{const a=e.target.dataset.ok,d=e.target.dataset.del;if(a!==undefined){S.kb[a].ok=1}if(d!==undefined){S.kb.splice(d,1)}save();render()};
+$('#kbAdd').onclick=()=>{$('#mBody').innerHTML=`<h2>إضافة معرفة جديدة</h2><div class="f"><label>السؤال</label><input id="nq"></div><div class="f"><label>الإجابة</label><textarea id="na" rows="3"></textarea></div><div class="row"><button class="btn" id="nsave">حفظ</button><button class="btn o" data-x>إلغاء</button></div>`;
+ $('#modal').classList.add('on');$('#nsave').onclick=()=>{const q=$('#nq').value.trim(),a=$('#na').value.trim();if(q&&a){S.kb.push({q,a,src:'يدوي',hits:0,ok:1});save();$('#modal').classList.remove('on');render()}}};
+// render
+function render(){
+ const up=S.meets.filter(m=>m.status!=='منتهي'),done=S.meets.filter(m=>m.status==='منتهي');
+ $('#kpis').innerHTML=`<div><b>${up.length}</b><span>اجتماعات قادمة</span></div><div><b>${done.length}</b><span>اجتماعات منتهية</span></div><div><b>${S.kb.length}</b><span>سؤال في قاعدة المعرفة</span></div><div><b>${S.pend.length}</b><span>أسئلة تنتظر إجابة</span></div>`;
+ $('#upList').innerHTML=up.length?`<table class="stack"><thead><tr><th>الرقم</th><th>العميل</th><th>الموعد</th><th>النوع</th><th></th></tr></thead><tbody>${up.map(m=>`<tr><td data-l="الرقم">${m.id}</td><td data-l="العميل">${esc(m.name)}<br><span class="note">${esc(m.co)}</span></td><td data-l="الموعد">${m.date} · ${m.time}</td><td data-l="النوع"><span class="tag">${TY[m.type]}</span></td><td><button class="btn s" data-go="${m.id}">دخول</button></td></tr>`).join('')}</tbody></table>`:'<p class="empty">لا توجد اجتماعات قادمة</p>';
+ const q=norm($('#aSearch').value||'');
+ const rows=done.filter(m=>!q||norm(m.name+m.co+(MODS[m.mod]?.n||'')+(m.tr||[]).map(t=>t.x).join(' ')).includes(q));
+ $('#aBody').innerHTML=rows.map(m=>`<tr><td data-l="التاريخ">${m.date} ${m.time}</td><td data-l="العميل">${esc(m.name)}<br><span class="note">${esc(m.co)}</span></td><td data-l="الموضوع">${MODS[m.mod]?.n||'—'}</td><td data-l="المدة">${m.dur||'—'}</td><td data-l="تعلّم"><span class="tag g">${m.learned||0} معلومة</span></td><td data-l="مهام"><span class="tag ${m.tasks?.length?'w':''}">${m.tasks?.length||0}</span></td><td><button class="btn s" data-o="${m.id}">عرض المحضر</button></td></tr>`).join('')||'<tr><td colspan="7" class="empty">لا توجد نتائج</td></tr>';
+ const used=S.kb.reduce((a,k)=>a+k.hits,0),fromM=S.kb.filter(k=>/^M-/.test(k.src)).length;
+ $('#kbK').innerHTML=`<div><b>${S.kb.length}</b><span>إجمالي المعرفة</span></div><div><b>${fromM}</b><span>تعلّمها من الاجتماعات</span></div><div><b>${used}</b><span>إجابات قدّمها المساعد</span></div><div><b>${S.kb.filter(k=>!k.ok).length}</b><span>بانتظار الاعتماد</span></div>`;
+ $('#pend').innerHTML=S.pend.length?S.pend.map((p,i)=>`<div class="f" style="border-bottom:1px solid var(--bd);padding-bottom:10px"><b>${esc(p.q)}</b> <span class="note">· ${esc(p.m)} · ${esc(p.d)}</span><div class="row" style="margin-top:6px"><input id="pa${i}" placeholder="اكتب الإجابة الصحيحة ليتعلمها المساعد" style="flex:1"><button class="btn s" data-p="${i}">علّم المساعد</button></div></div>`).join(''):'<p class="empty">لا توجد أسئلة معلقة — المساعد أجاب على كل شيء</p>';
+ $('#kbBody').innerHTML=S.kb.map((k,i)=>`<tr><td data-l="السؤال">${esc(k.q)}</td><td data-l="الإجابة">${esc(k.a)}</td><td data-l="المصدر"><span class="tag">${esc(k.src)}</span></td><td data-l="الاستخدام">${k.hits}</td><td data-l="الحالة">${k.ok?'<span class="tag g">معتمد</span>':'<span class="tag w">مقترح من اجتماع</span>'}</td><td>${k.ok?'':`<button class="btn s" data-ok="${i}">اعتماد</button> `}<button class="btn o s" data-del="${i}">حذف</button></td></tr>`).join('');
+ meetSel()}
+$('#upList').onclick=e=>{const id=e.target.dataset.go;if(id){show('room');$('#rMeet').value=id;$('#rMeet').onchange()}};
+
+drawSlots();render();
+}
+</script>
+</body>
+</html>
